@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kolkata Metro — Nagar Rail</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue: #1a3a5c;
+    --gold: #c9a84c;
+    --cream: #f5f0e8;
+    --red: #c0392b;
+    --green: #1a6b3c;
+    --purple: #6b3fa0;
+    --orange: #d4691e;
+    --text: #1a1a1a;
+    --light: #faf8f4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--blue);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.03) 60px,
+      rgba(255,255,255,0.03) 61px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.03) 60px,
+      rgba(255,255,255,0.03) 61px
+    );
+  }
+
+  .hero-track {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--gold) 0px,
+      var(--gold) 40px,
+      transparent 40px,
+      transparent 60px
+    );
+    animation: trackMove 2s linear infinite;
+  }
+
+  @keyframes trackMove {
+    from { background-position: 0 0; }
+    to { background-position: 60px 0; }
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .logo span {
+    color: white;
+    font-weight: 300;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  .hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 4rem 6rem;
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .hero-title em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--blue);
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stat-row {
+    position: absolute;
+    bottom: 3rem;
+    right: 4rem;
+    display: flex;
+    gap: 3rem;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.6s 1s forwards;
+  }
+
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SEARCH SECTION ── */
+  .search-section {
+    background: var(--cream);
+    padding: 5rem 4rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 2.5rem;
+  }
+
+  .search-box {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 2.5rem;
+    max-width: 700px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+  }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.5rem;
+  }
+
+  .field select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    background: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+  }
+
+  .find-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .find-btn:hover { background: #0f2540; }
+
+  #route-result {
+    margin-top: 1.5rem;
+    display: none;
+  }
+
+  /* ── JOURNEY SUMMARY BAR ── */
+  .journey-summary {
+    display: flex;
+    align-items: stretch;
+    background: var(--blue);
+    color: white;
+    margin-bottom: 0;
+  }
+
+  .journey-endpoints {
+    flex: 1;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .journey-from, .journey-to {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .journey-from-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #4fc3f7;
+    flex-shrink: 0;
+  }
+
+  .journey-to-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #ef5350;
+    flex-shrink: 0;
+  }
+
+  .journey-arrow {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    padding-left: 0.3rem;
+  }
+
+  .journey-stats {
+    display: flex;
+    border-left: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .journey-stat {
+    padding: 1rem 1.2rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    width: 80px;
+  }
+
+  .journey-stat:last-child { border-right: none; }
+
+  .journey-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .journey-stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.2rem;
+  }
+
+  /* ── VERTICAL TIMELINE ── */
+  .route-timeline {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-top: none;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+  }
+
+  .timeline-segment { margin-bottom: 0; }
+
+  /* Line label header */
+  .timeline-line-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 1rem 0.6rem 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .tl-line-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: white;
+    border-radius: 2px;
+  }
+
+  .tl-line-pill-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.6);
+  }
+
+  .tl-direction {
+    font-size: 0.75rem;
+    color: #888;
+  }
+
+  .tl-direction strong { color: #444; }
+
+  /* Station rows */
+  .tl-station {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    min-height: 44px;
+  }
+
+  /* The vertical colored line + dot column */
+  .tl-spine {
+    width: 56px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .tl-spine-line {
+    width: 4px;
+    flex: 1;
+    min-height: 10px;
+  }
+
+  .tl-spine-line.top { border-radius: 2px 2px 0 0; }
+  .tl-spine-line.bottom { border-radius: 0 0 2px 2px; }
+
+  .tl-dot-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .tl-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px currentColor;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .tl-dot.start {
+    width: 18px; height: 18px;
+    box-shadow: 0 0 0 3px currentColor;
+  }
+
+  .tl-dot.end {
+    width: 18px; height: 18px;
+    box-shadow: 0 0 0 3px #ef5350;
+    background: #ef5350;
+    color: #ef5350;
+  }
+
+  .tl-dot.interchange-dot {
+    width: 18px; height: 18px;
+    background: white;
+    border: 3px solid;
+    box-shadow: 0 0 0 2px currentColor;
+  }
+
+  /* Station info */
+  .tl-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.5rem 0.5rem 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .tl-station-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    flex: 1;
+  }
+
+  .tl-station-name.start-name {
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 1rem;
+  }
+
+  .tl-station-name.end-name {
+    font-weight: 700;
+    color: #c0392b;
+    font-size: 1rem;
+  }
+
+  .tl-station-name.interchange-name {
+    font-weight: 600;
+    color: #444;
+  }
+
+  .tl-badge {
+    font-size: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .tl-badge.board { background: #e3f2fd; color: #1565c0; }
+  .tl-badge.alight { background: #fce4ec; color: #c62828; }
+  .tl-badge.xfer { background: #fff8e1; color: #f57f17; }
+
+  /* Skipped stations indicator */
+  .tl-skip {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+  }
+
+  .tl-skip-spine {
+    width: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .tl-skip-line {
+    width: 4px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    min-height: 36px;
+  }
+
+  .tl-skip-dots {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    z-index: 2;
+  }
+
+  .tl-skip-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+  }
+
+  .tl-skip-label {
+    font-size: 0.75rem;
+    color: #999;
+    padding: 0.4rem 0.8rem;
+    font-style: italic;
+  }
+
+  /* Interchange bridge row */
+  .tl-interchange-bridge {
+    background: #fffbf0;
+    border-top: 1px dashed #f0d080;
+    border-bottom: 1px dashed #f0d080;
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1rem 0.6rem 1.5rem;
+    gap: 0.6rem;
+  }
+
+  .tl-walk-icon { font-size: 1rem; }
+
+  .tl-walk-text {
+    font-size: 0.78rem;
+    color: #7a6000;
+    flex: 1;
+  }
+
+  .tl-walk-time {
+    font-size: 0.72rem;
+    color: #999;
+    background: #fff3cd;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  /* ── LINES SECTION ── */
+  .lines-section {
+    padding: 5rem 4rem;
+    background: white;
+  }
+
+  .lines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .line-card {
+    border: 1px solid #eee;
+    padding: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .line-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+  }
+
+  .line-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  .line-1::before { background: var(--blue); }
+  .line-2::before { background: var(--green); }
+  .line-3::before { background: var(--red); }
+  .line-6::before { background: var(--orange); }
+
+  .line-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .line-1 .line-badge { background: var(--blue); }
+  .line-2 .line-badge { background: var(--green); }
+  .line-3 .line-badge { background: var(--red); }
+  .line-6 .line-badge { background: var(--orange); }
+
+  .line-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .line-route {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 1rem;
+  }
+
+  .line-stats {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .line-stat { font-size: 0.8rem; color: #666; }
+  .line-stat strong { color: var(--text); display: block; font-size: 1rem; }
+
+  /* ── STATION EXPLORER ── */
+  .stations-section {
+    padding: 5rem 4rem;
+    background: var(--cream);
+  }
+
+  .stations-filter {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 1.2rem;
+    border: 1px solid #ccc;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  .stations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .station-card {
+    background: white;
+    padding: 1.5rem;
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .station-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .station-line-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .station-line-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.6rem;
+  }
+
+  .station-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 0.4rem;
+  }
+
+  .station-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--cream);
+    color: #666;
+    letter-spacing: 0.05em;
+  }
+
+  .tag.interchange {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    max-width: 620px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-header {
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+  }
+
+  .modal-line-badge {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--blue);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #aaa;
+    line-height: 1;
+  }
+
+  .modal-body { padding: 1.5rem 2.5rem 2.5rem; }
+
+  .modal-section { margin-bottom: 2rem; }
+
+  .modal-section-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .fact-box {
+    background: var(--cream);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.6rem;
+    border-left: 3px solid var(--gold);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .nearby-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .nearby-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: #555;
+    padding: 0.5rem;
+    background: var(--light);
+  }
+
+  .nearby-icon { font-size: 1rem; }
+
+  .access-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .access-badge {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+    border: 1px solid #ddd;
+    color: #444;
+  }
+
+  .access-badge.yes {
+    background: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+  }
+
+  .access-badge.no {
+    background: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+  }
+
+  .crowd-bar-wrap {
+    margin-top: 0.5rem;
+  }
+
+  .crowd-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 0.3rem;
+  }
+
+  .crowd-bar {
+    height: 8px;
+    background: #eee;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .crowd-fill {
+    height: 100%;
+    transition: width 0.8s ease;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--blue);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+
+  footer p { font-size: 0.8rem; }
+
+  /* ── RESPONSIVE ── */
+  /* ── LIVE TRACKER SECTION ── */
+  .tracker-section {
+    padding: 5rem 4rem;
+    background: #0d1f33;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tracker-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(79,195,247,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .tracker-section .section-label { color: #4fc3f7; }
+  .tracker-section .section-title { color: white; }
+
+  .tracker-intro {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.5);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .tracker-card {
+    background: #162840;
+    border: 1px solid rgba(255,255,255,0.08);
+    max-width: 520px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tracker-step { padding: 2.5rem; }
+  .tracker-step.hidden { display: none !important; }
+
+  /* Pulse animation */
+  .tracker-pulse-wrap {
+    position: relative;
+    width: 64px; height: 64px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tracker-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(79,195,247,0.15);
+    animation: pulseRing 1.8s ease-out infinite;
+  }
+
+  .tracker-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: rgba(79,195,247,0.2);
+    animation: pulseRing 1.8s ease-out 0.4s infinite;
+  }
+
+  .tracker-pulse-icon {
+    font-size: 1.8rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes pulseRing {
+    0%   { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* Spinner */
+  .tracker-spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: #4fc3f7;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tracker-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 0.6rem;
+  }
+
+  .tracker-step-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 1.8rem;
+  }
+
+  .tracker-btn {
+    display: block;
+    width: 100%;
+    background: #4fc3f7;
+    color: #0d1f33;
+    border: none;
+    padding: 0.85rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .tracker-btn:hover { background: #81d4fa; transform: translateY(-1px); }
+  .tracker-btn.small { width: auto; padding: 0.7rem 1.3rem; white-space: nowrap; }
+
+  /* Found station row */
+  .tracker-found-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(79,195,247,0.08);
+    border: 1px solid rgba(79,195,247,0.2);
+    margin-bottom: 1.5rem;
+  }
+
+  .tracker-found-icon { font-size: 1.8rem; }
+
+  .tracker-found-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #4fc3f7;
+    margin-bottom: 0.2rem;
+  }
+
+  .tracker-found-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .tracker-found-meta {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.15rem;
+  }
+
+  .tracker-accuracy-badge {
+    margin-left: auto;
+    padding: 0.25rem 0.6rem;
+    background: rgba(100,220,100,0.15);
+    color: #66bb6a;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(100,220,100,0.3);
+    flex-shrink: 0;
+  }
+
+  .tracker-dest-row {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-end;
+  }
+
+  .tracker-dest-row .field label { color: rgba(255,255,255,0.5); }
+
+  .tracker-dest-row select {
+    background: #1e3550;
+    border-color: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  .tracker-dest-row select option { background: #1e3550; }
+
+  /* Live status bar */
+  .live-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 1.5rem;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .live-dot-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #66bb6a;
+    font-weight: 600;
+  }
+
+  .live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #66bb6a;
+    animation: liveBlink 1.2s ease-in-out infinite;
+  }
+
+  @keyframes liveBlink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  .live-status-text {
+    flex: 1;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .live-stop-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .live-stop-btn:hover { background: rgba(255,50,50,0.2); color: #ef9a9a; }
+
+  /* Current station card */
+  .live-current-card {
+    margin: 1.5rem 1.5rem 0;
+    background: linear-gradient(135deg, rgba(79,195,247,0.12), rgba(79,195,247,0.04));
+    border: 1px solid rgba(79,195,247,0.25);
+    padding: 1.2rem 1.4rem;
+  }
+
+  .live-current-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .live-current-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #4fc3f7;
+    margin-bottom: 0.3rem;
+  }
+
+  .live-current-station {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+  }
+
+  .live-current-line {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.25rem;
+  }
+
+  .live-distance-badge {
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.3);
+    color: #4fc3f7;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .live-next-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .live-next-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .live-next-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* Live timeline */
+  .live-timeline-wrap {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .live-timeline-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 1rem;
+  }
+
+  /* Station rows inside live timeline */
+  .lt-row {
+    display: flex;
+    align-items: stretch;
+    min-height: 38px;
+    position: relative;
+  }
+
+  .lt-spine {
+    width: 40px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lt-line-seg {
+    width: 3px;
+    flex: 1;
+    min-height: 8px;
+  }
+
+  .lt-dot-outer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .lt-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid;
+    flex-shrink: 0;
+  }
+
+  .lt-dot.done   { background: #37474f; border-color: #546e7a; }
+  .lt-dot.current {
+    background: #4fc3f7;
+    border-color: #4fc3f7;
+    box-shadow: 0 0 0 4px rgba(79,195,247,0.25);
+    animation: currentPulse 1.5s ease-in-out infinite;
+    width: 16px; height: 16px;
+  }
+
+  @keyframes currentPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(79,195,247,0.25); }
+    50%       { box-shadow: 0 0 0 8px rgba(79,195,247,0.1); }
+  }
+
+  .lt-dot.upcoming { background: transparent; border-color: rgba(255,255,255,0.2); }
+  .lt-dot.dest { background: #ef5350; border-color: #ef5350; width: 14px; height: 14px; }
+
+  .lt-name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.82rem;
+    gap: 0.5rem;
+  }
+
+  .lt-name.done   { color: rgba(255,255,255,0.3); }
+  .lt-name.current { color: white; font-weight: 600; }
+  .lt-name.upcoming { color: rgba(255,255,255,0.5); }
+  .lt-name.dest   { color: #ef9a9a; font-weight: 600; }
+
+  .lt-you-badge {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.4rem;
+    background: rgba(79,195,247,0.2);
+    color: #4fc3f7;
+    border: 1px solid rgba(79,195,247,0.4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: liveBlink 1.5s ease-in-out infinite;
+  }
+
+  /* Destination card */
+  .live-dest-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 1.5rem 1.5rem;
+    padding: 1rem 1.2rem;
+    background: rgba(239,83,80,0.08);
+    border: 1px solid rgba(239,83,80,0.2);
+  }
+
+  .live-dest-icon { font-size: 1.3rem; }
+
+  .live-dest-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(239,83,80,0.7);
+    margin-bottom: 0.2rem;
+  }
+
+  .live-dest-name {
+    font-weight: 600;
+    color: white;
+    font-size: 0.95rem;
+  }
+
+  .live-eta {
+    margin-left: auto;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #ef9a9a;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .live-eta span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* Fallback */
+  .tracker-fallback {
+    margin-top: 1.5rem;
+    max-width: 520px;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .tracker-fallback .field label { color: rgba(255,255,255,0.5); }
+  .tracker-fallback select {
+    background: #1e3550;
+    border-color: rgba(255,255,255,0.1);
+    color: white;
+  }
+  .tracker-fallback select option { background: #1e3550; }
+  .tracker-fallback.hidden { display: none; }
+
+  @media (max-width: 768px) {
+
+    /* ── GLOBAL ── */
+    body { overflow-x: hidden; }
+    * { max-width: 100%; box-sizing: border-box; }
+
+    /* ── NAV ── */
+    nav { padding: 1rem 1.2rem; }
+    nav ul { display: none; } /* hide nav links on mobile */
+
+    /* ── HERO ── */
+    .hero-content {
+      padding: 2rem 1.2rem 8rem;
+      max-width: 100%;
+    }
+    .hero-title { font-size: 2.4rem; }
+    .hero-sub { font-size: 0.9rem; }
+    .hero-cta { flex-direction: column; gap: 0.8rem; }
+    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+
+    /* Hero stats — hide on mobile to avoid overflow */
+    .hero-stat-row { display: none; }
+
+    /* ── SECTIONS ── */
+    .search-section,
+    .lines-section,
+    .stations-section,
+    .tracker-section { padding: 2.5rem 1.2rem; }
+
+    .section-title { font-size: 1.6rem; }
+
+    /* ── SEARCH BOX ── */
+    .search-box { padding: 1.2rem; }
+    .search-row { grid-template-columns: 1fr; gap: 0.8rem; }
+    .find-btn { width: 100%; }
+
+    /* ── JOURNEY SUMMARY — Fix 2 (stats overflowing) ── */
+    .journey-summary { flex-direction: column; }
+    .journey-endpoints { padding: 1rem 1rem; }
+    .journey-from, .journey-to { font-size: 0.85rem; }
+    .journey-stats {
+      border-left: none;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      width: 100%;
+    }
+    .journey-stat {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      padding: 0.6rem 0.3rem;
+    }
+    .journey-stat-val { font-size: 1rem; }
+    .journey-stat-label { font-size: 0.5rem; }
+
+    /* ── ROUTE TIMELINE ── */
+    .route-timeline { padding: 1rem 1rem 1rem 0; }
+    .timeline-line-header { padding: 0.5rem 0.8rem 0.5rem 1rem; flex-wrap: wrap; gap: 0.4rem; }
+    .tl-direction { font-size: 0.7rem; }
+
+    /* ── LINES GRID ── */
+    .lines-grid { grid-template-columns: 1fr; }
+
+    /* ── STATIONS GRID ── */
+    .stations-grid { grid-template-columns: 1fr; }
+    .stations-filter { gap: 0.4rem; }
+    .filter-btn { font-size: 0.7rem; padding: 0.3rem 0.8rem; }
+
+    /* ── TRACKER ── */
+    .tracker-card { max-width: 100%; }
+    .tracker-dest-row { flex-direction: column; align-items: stretch; }
+    .tracker-dest-row .tracker-btn { width: 100%; }
+    .live-current-card { margin: 1rem 1rem 0; }
+    .live-dest-card { margin: 0 1rem 1rem; }
+    .live-timeline-wrap { padding: 1rem; }
+    .live-status-bar { padding: 0.6rem 1rem; }
+    .live-status-text { font-size: 0.7rem; }
+
+    /* ── MODAL ── */
+    .modal { max-height: 92vh; }
+    .modal-body { padding: 1rem 1.2rem 2rem; }
+    .modal-header { padding: 1.2rem 1.2rem 1rem; }
+    .modal-title { font-size: 1.4rem; }
+    .nearby-grid { grid-template-columns: 1fr; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 1.2rem;
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <nav>
+    <div class="logo">Nagar<span>Rail</span></div>
+    <ul>
+      <li><a href="#lines">Lines</a></li>
+      <li><a href="#stations">Stations</a></li>
+      <li><a href="#planner">Planner</a></li>
+      <li><a href="#live-tracker">📍 Live Track</a></li>
+    </ul>
+  </nav>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Kolkata Metro · Est. 1984</p>
+    <h1 class="hero-title">India's <em>First</em><br>Urban Railway</h1>
+    <p class="hero-sub">Explore stations, plan your journey, and discover<br>the city beneath the city.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">Plan a Journey</button>
+      <button class="btn-secondary" onclick="document.getElementById('live-tracker').scrollIntoView({behavior:'smooth'})">📍 Live Track Me</button>
+    </div>
+  </div>
+  <div class="hero-stat-row">
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Active Lines</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">60+</div>
+      <div class="stat-label">Stations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1984</div>
+      <div class="stat-label">Since</div>
+    </div>
+  </div>
+  <div class="hero-track"></div>
+</section>
+
+<!-- ── ROUTE PLANNER ── -->
+<section class="search-section" id="planner">
+  <p class="section-label">Journey Planner</p>
+  <h2 class="section-title">Where are you headed?</h2>
+  <div class="search-box">
+    <div class="search-row">
+      <div class="field">
+        <label>From</label>
+        <select id="from-station">
+          <option value="">Select station</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>To</label>
+        <select id="to-station">
+          <option value="">Select station</option>
+        </select>
+      </div>
+      <button class="find-btn" onclick="findRoute()">Find Route</button>
+    </div>
+    <div id="route-result"></div>
+  </div>
+</section>
+
+<!-- ── LIVE TRACKER ── -->
+<section class="tracker-section" id="live-tracker">
+  <p class="section-label">New Feature · GPS Powered</p>
+  <h2 class="section-title">Live Metro Tracker</h2>
+  <p class="tracker-intro">We'll detect your nearest metro station using GPS and track your journey in real time — something DMRC hasn't done yet.</p>
+
+  <div class="tracker-card" id="tracker-card">
+
+    <!-- Step 1: Permission -->
+    <div class="tracker-step" id="step-permission">
+      <div class="tracker-pulse-wrap">
+        <div class="tracker-pulse"></div>
+        <div class="tracker-pulse-icon">📍</div>
+      </div>
+      <h3 class="tracker-step-title">Enable Location</h3>
+      <p class="tracker-step-sub">We'll find your nearest metro station automatically. Your location is never stored.</p>
+      <button class="tracker-btn" onclick="startTracking()">Allow Location Access</button>
+    </div>
+
+    <!-- Step 2: Detecting -->
+    <div class="tracker-step hidden" id="step-detecting">
+      <div class="tracker-spinner"></div>
+      <h3 class="tracker-step-title">Finding your station…</h3>
+      <p class="tracker-step-sub" id="gps-status">Requesting GPS signal…</p>
+    </div>
+
+    <!-- Step 3: Station found — pick destination -->
+    <div class="tracker-step hidden" id="step-destination">
+      <div class="tracker-found-row">
+        <span class="tracker-found-icon">🚉</span>
+        <div>
+          <p class="tracker-found-label">Nearest Station</p>
+          <p class="tracker-found-name" id="nearest-name">—</p>
+          <p class="tracker-found-meta" id="nearest-meta">—</p>
+        </div>
+        <div class="tracker-accuracy-badge" id="accuracy-badge">GPS</div>
+      </div>
+      <div class="tracker-dest-row">
+        <div class="field" style="flex:1">
+          <label>Where are you going?</label>
+          <select id="tracker-dest">
+            <option value="">Select destination</option>
+          </select>
+        </div>
+        <button class="tracker-btn small" onclick="startLiveJourney()">Track Journey</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Live journey view -->
+    <div class="tracker-step hidden" id="step-journey">
+      <!-- Top status bar -->
+      <div class="live-status-bar">
+        <div class="live-dot-wrap"><div class="live-dot"></div><span>Live</span></div>
+        <span class="live-status-text" id="live-status-text">Tracking your journey…</span>
+        <button class="live-stop-btn" onclick="stopTracking()">✕ Stop</button>
+      </div>
+
+      <!-- Current station card -->
+      <div class="live-current-card" id="live-current-card">
+        <div class="live-current-top">
+          <div>
+            <p class="live-current-label">You are near</p>
+            <p class="live-current-station" id="live-current-station">—</p>
+            <p class="live-current-line" id="live-current-line">—</p>
+          </div>
+          <div class="live-distance-badge" id="live-distance-badge">—</div>
+        </div>
+        <div class="live-next-row" id="live-next-row">
+          <span class="live-next-label">Next stop →</span>
+          <span class="live-next-name" id="live-next-name">—</span>
+        </div>
+      </div>
+
+      <!-- Progress timeline -->
+      <div class="live-timeline-wrap">
+        <p class="live-timeline-label">Journey Progress</p>
+        <div id="live-timeline"></div>
+      </div>
+
+      <!-- Bottom destination card -->
+      <div class="live-dest-card">
+        <span class="live-dest-icon">🏁</span>
+        <div>
+          <p class="live-dest-label">Destination</p>
+          <p class="live-dest-name" id="live-dest-name">—</p>
+        </div>
+        <div class="live-eta" id="live-eta">—</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GPS unavailable fallback -->
+  <div class="tracker-fallback hidden" id="tracker-fallback">
+    <p>📵 GPS not available or permission denied.</p>
+    <p>You can still manually select your current station:</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;align-items:flex-end">
+      <div class="field" style="flex:1;min-width:180px">
+        <label>I am at</label>
+        <select id="manual-from"><option value="">Select station</option></select>
+      </div>
+      <div class="field" style="flex:1;min-width:180px">
+        <label>Going to</label>
+        <select id="manual-to"><option value="">Select station</option></select>
+      </div>
+      <button class="tracker-btn small" onclick="startManualJourney()">Track</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── LINES ── -->
+<section class="lines-section" id="lines">
+  <p class="section-label">Network</p>
+  <h2 class="section-title">Metro Lines</h2>
+  <div class="lines-grid" id="lines-grid"></div>
+</section>
+
+<!-- ── STATIONS ── -->
+<section class="stations-section" id="stations">
+  <p class="section-label">Station Explorer</p>
+  <h2 class="section-title">All Stations</h2>
+  <div class="stations-filter">
+    <button class="filter-btn active" onclick="filterStations('all', this)">All</button>
+    <button class="filter-btn" onclick="filterStations('Blue Line', this)">Blue Line</button>
+    <button class="filter-btn" onclick="filterStations('Green Line', this)">Green Line</button>
+    <button class="filter-btn" onclick="filterStations('Red Line', this)">Red Line</button>
+    <button class="filter-btn" onclick="filterStations('Orange Line', this)">Orange Line</button>
+    <button class="filter-btn" onclick="filterStations('interchange', this)">Interchanges</button>
+  </div>
+  <div class="stations-grid" id="stations-grid"></div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">NagarRail</div>
+  <p>A student project inspired by Kolkata Metro. Not affiliated with KMRC.</p>
+  <p>Built with ♥ for the city of joy</p>
+</footer>
+
+<!-- ── STATION MODAL ── -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+// ── DATA ──
+const LINES = [
+  {
+    id: 'blue', cls: 'line-1', name: 'Blue Line', num: 'Line 1',
+    from: 'Dakshineswar', to: 'New Garia',
+    stations: 24, km: 31.3,
+    color: '#1a3a5c'
+  },
+  {
+    id: 'green', cls: 'line-2', name: 'Green Line', num: 'Line 2',
+    from: 'Howrah Maidan', to: 'Salt Lake Sector V',
+    stations: 13, km: 14.7,
+    color: '#1a6b3c'
+  },
+  {
+    id: 'red', cls: 'line-3', name: 'Red Line', num: 'Line 3 (Under Dev.)',
+    from: 'Joka', to: 'Esplanade',
+    stations: 6, km: 6.8,
+    color: '#c0392b'
+  },
+  {
+    id: 'orange', cls: 'line-6', name: 'Orange Line', num: 'Line 6',
+    from: 'Kavi Subhas', to: 'Hemanta Mukhopadhyay',
+    stations: 5, km: 5.4,
+    color: '#d4691e'
+  }
+];
+
+const STATIONS = [
+  {
+    id: 1, name: 'Dakshineswar', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after the famous Dakshineswar Kali Temple on the banks of the Hooghly.',
+      'This is the northernmost station of the Blue Line, opened in 2021.',
+      'The temple nearby attracts thousands of pilgrims daily, making this station especially busy on weekends.'
+    ],
+    nearby: [
+      { icon: '🛕', name: 'Dakshineswar Kali Temple' },
+      { icon: '⛵', name: 'Hooghly River Ghat' },
+      { icon: '🏦', name: 'SBI ATM' },
+      { icon: '🍜', name: 'Local Tiffin Stalls' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 85, afternoon: 45, evening: 70 }
+  },
+  {
+    id: 2, name: 'Noapara', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Serves as a major feeder station for passengers coming from North 24 Parganas district.',
+      'Connected to a large bus terminus that links to many suburban areas.',
+      'One of the busiest stations during peak hours on the northern stretch.'
+    ],
+    nearby: [
+      { icon: '🚌', name: 'Noapara Bus Terminus' },
+      { icon: '🏪', name: 'Local Market' },
+      { icon: '🏦', name: 'Bank of Baroda ATM' },
+      { icon: '🍽️', name: 'Restaurants' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: false },
+    crowd: { morning: 80, afternoon: 55, evening: 75 }
+  },
+  {
+    id: 3, name: 'Dum Dum', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: true,
+    facts: [
+      'Named after the famous Dum Dum cantonment area, historically significant since the British era.',
+      'The Dum Dum bullet — used in colonial warfare — was named after this locality.',
+      'Very close to Netaji Subhas Chandra Bose International Airport, making it a key transit hub.',
+      'This station connects to local suburban rail services (Dum Dum Junction).'
+    ],
+    nearby: [
+      { icon: '✈️', name: 'NSCBI Airport (3km)' },
+      { icon: '🚂', name: 'Dum Dum Junction Rail' },
+      { icon: '🏦', name: 'Multiple ATMs' },
+      { icon: '🍱', name: 'Food Court' },
+      { icon: '🏪', name: 'Dum Dum Market' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 90, afternoon: 60, evening: 85 }
+  },
+  {
+    id: 4, name: 'Belgachhia', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'One of the quieter residential stations on the Blue Line.',
+      'Serves the dense Belgachhia and Shyambazar neighbourhoods.',
+      'Near the famous Shyambazar five-point crossing, iconic during Durga Puja processions.'
+    ],
+    nearby: [
+      { icon: '🛍️', name: 'Shyambazar Market' },
+      { icon: '🏦', name: 'UCO Bank ATM' },
+      { icon: '🍛', name: 'Mishti Dohi Shops' },
+      { icon: '🏥', name: 'NRS Medical College (2km)' }
+    ],
+    access: { lift: false, ramp: true, tactile: true, wheelchair: false },
+    crowd: { morning: 65, afternoon: 35, evening: 60 }
+  },
+  {
+    id: 5, name: 'Shyambazar', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Shyambazar is culturally significant as one of Kolkata\'s oldest neighbourhoods.',
+      'The area is famous for its heritage buildings and the Shyambazar five-point crossing.',
+      'During Durga Puja, the nearby Shyambazar Sarbojanin Puja is one of the most celebrated in the city.'
+    ],
+    nearby: [
+      { icon: '🎭', name: 'Star Theatre' },
+      { icon: '🛕', name: 'Local Temples' },
+      { icon: '☕', name: 'Iconic Tea Stalls' },
+      { icon: '🏦', name: 'Axis Bank ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: false, wheelchair: true },
+    crowd: { morning: 70, afternoon: 40, evening: 65 }
+  },
+  {
+    id: 6, name: 'Girish Park', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after Girish Chandra Ghosh, the legendary Bengali playwright and theatre director.',
+      'The station is surrounded by the vibrant Shyambazar-Girish Park theatre district.',
+      'Located near the Hedua Park, a popular recreational spot for locals.'
+    ],
+    nearby: [
+      { icon: '🎭', name: 'Hedua Park' },
+      { icon: '📚', name: 'Local Libraries' },
+      { icon: '🍜', name: 'Street Food Stalls' },
+      { icon: '🏦', name: 'HDFC ATM' }
+    ],
+    access: { lift: false, ramp: true, tactile: true, wheelchair: false },
+    crowd: { morning: 60, afternoon: 30, evening: 55 }
+  },
+  {
+    id: 7, name: 'Mahatma Gandhi Road', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Popularly known as "MG Road" station among locals.',
+      'Situated in the heart of old Kolkata\'s commercial district.',
+      'Close to many heritage wholesale markets that have existed since the colonial era.'
+    ],
+    nearby: [
+      { icon: '🏪', name: 'Wholesale Markets' },
+      { icon: '🏛️', name: 'Heritage Buildings' },
+      { icon: '🍛', name: 'Old Kolkata Eateries' },
+      { icon: '🏦', name: 'SBI ATM' }
+    ],
+    access: { lift: true, ramp: false, tactile: true, wheelchair: false },
+    crowd: { morning: 75, afternoon: 50, evening: 70 }
+  },
+  {
+    id: 8, name: 'Central', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'One of the original stations from the 1984 inauguration of Kolkata Metro.',
+      'Situated near the famous Dalhousie Square (now BBD Bagh), Kolkata\'s historic business hub.',
+      'Close to the Writers\' Building, the seat of the West Bengal government for over a century.'
+    ],
+    nearby: [
+      { icon: '🏛️', name: 'BBD Bagh (Dalhousie Sq)' },
+      { icon: '🏢', name: 'Writers\' Building' },
+      { icon: '🏦', name: 'Multiple Banks & ATMs' },
+      { icon: '☕', name: 'Indian Coffee House' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 85, afternoon: 65, evening: 80 }
+  },
+  {
+    id: 9, name: 'Chandni Chowk', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Not to be confused with Delhi\'s Chandni Chowk — Kolkata\'s version is the city\'s own vibrant market area.',
+      'An original station from the 1984 launch, one of the first 5 stations ever opened.',
+      'The area around it is known for electronics and computer markets.'
+    ],
+    nearby: [
+      { icon: '💻', name: 'Chandni Chowk Electronics Market' },
+      { icon: '🛍️', name: 'Wholesale Cloth Market' },
+      { icon: '🍜', name: 'Street Food Lane' },
+      { icon: '🏦', name: 'Canara Bank ATM' }
+    ],
+    access: { lift: false, ramp: true, tactile: true, wheelchair: false },
+    crowd: { morning: 80, afternoon: 70, evening: 85 }
+  },
+  {
+    id: 10, name: 'Esplanade', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: true,
+    facts: [
+      'One of the busiest interchange stations — connects Blue Line (Line 1) with Green Line (Line 2).',
+      'Esplanade is named after the vast open area near the colonial-era Maidan.',
+      'Closest metro station to iconic landmarks like Victoria Memorial, Fort William, and Park Street.',
+      'An original 1984 station — one of the first in India\'s metro history.'
+    ],
+    nearby: [
+      { icon: '🏛️', name: 'Victoria Memorial (2km)' },
+      { icon: '🌳', name: 'The Maidan' },
+      { icon: '🛍️', name: 'New Market' },
+      { icon: '🍽️', name: 'Park Street Restaurants' },
+      { icon: '🎭', name: 'Nandan Film Complex' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 95, afternoon: 75, evening: 95 }
+  },
+  {
+    id: 11, name: 'Park Street', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Park Street is Kolkata\'s most famous avenue — the "street that never sleeps."',
+      'Home to legendary restaurants like Peter Cat, Mocambo, and Flury\'s.',
+      'The street was renamed "Mother Teresa Sarani" officially, but locals still call it Park Street.',
+      'During Christmas, Park Street is illuminated spectacularly, drawing massive crowds.'
+    ],
+    nearby: [
+      { icon: '🍽️', name: 'Peter Cat / Mocambo' },
+      { icon: '☕', name: 'Flury\'s Bakery' },
+      { icon: '🎸', name: 'Live Music Venues' },
+      { icon: '🏨', name: 'Oberoi Grand Hotel' },
+      { icon: '🏦', name: 'Multiple ATMs' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 70, afternoon: 60, evening: 90 }
+  },
+  {
+    id: 12, name: 'Maidan', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after the famous Maidan — one of the largest urban parks in the world.',
+      'Eden Gardens cricket stadium is just a short walk away.',
+      'Fort William, the active Indian Army headquarters, borders the Maidan.',
+      'The area is a hotspot for early morning joggers and cricket matches on weekends.'
+    ],
+    nearby: [
+      { icon: '🏏', name: 'Eden Gardens Stadium' },
+      { icon: '🌳', name: 'The Maidan Park' },
+      { icon: '🏛️', name: 'Victoria Memorial' },
+      { icon: '🍦', name: 'Ice Cream & Snack Stalls' }
+    ],
+    access: { lift: true, ramp: true, tactile: false, wheelchair: true },
+    crowd: { morning: 75, afternoon: 45, evening: 70 }
+  },
+  {
+    id: 13, name: 'Rabindra Sadan', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after Rabindra Sadan, Kolkata\'s premier cultural auditorium for theatre and music.',
+      'Located in the cultural heart of the city, near Nandan cinema complex.',
+      'The station is close to the Academy of Fine Arts and the Birla Planetarium.',
+      'Named in honour of Rabindranath Tagore, Nobel laureate and Bengal\'s greatest poet.'
+    ],
+    nearby: [
+      { icon: '🎭', name: 'Rabindra Sadan Auditorium' },
+      { icon: '🎬', name: 'Nandan Cinema' },
+      { icon: '🔭', name: 'Birla Planetarium' },
+      { icon: '🎨', name: 'Academy of Fine Arts' },
+      { icon: '🏛️', name: 'Victoria Memorial (nearby)' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 65, afternoon: 55, evening: 75 }
+  },
+  {
+    id: 14, name: 'Netaji Bhavan', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after Netaji Subhas Chandra Bose, the legendary freedom fighter born in Bengal.',
+      'Netaji Bhavan — his ancestral home — is now a museum open to the public.',
+      'The museum displays personal belongings, letters, and artefacts of Subhas Chandra Bose.',
+    ],
+    nearby: [
+      { icon: '🏛️', name: 'Netaji Bhavan Museum' },
+      { icon: '📚', name: 'Local Libraries' },
+      { icon: '🍛', name: 'Dhabas and Tiffin Centres' },
+      { icon: '🏦', name: 'PNB ATM' }
+    ],
+    access: { lift: false, ramp: true, tactile: true, wheelchair: false },
+    crowd: { morning: 60, afternoon: 40, evening: 55 }
+  },
+  {
+    id: 15, name: 'Jatin Das Park', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after Jatindra Nath Das, a freedom fighter who died during a hunger strike in 1929.',
+      'Located in the southern residential neighbourhood of Bhowanipore.',
+      'Close to the Kalighat area and the famous Kalighat Kali Temple.',
+    ],
+    nearby: [
+      { icon: '🛕', name: 'Kalighat Temple (1.5km)' },
+      { icon: '🌳', name: 'Local Parks' },
+      { icon: '🍜', name: 'Bhowanipore Eateries' },
+      { icon: '🏦', name: 'Bank of India ATM' }
+    ],
+    access: { lift: true, ramp: false, tactile: true, wheelchair: false },
+    crowd: { morning: 70, afternoon: 45, evening: 65 }
+  },
+  {
+    id: 16, name: 'Kalighat', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'One of the most religiously significant stations — directly serves the Kalighat Kali Temple.',
+      'The Kalighat Temple is one of the 51 Shakti Peethas and is over 200 years old.',
+      'Kolkata itself takes its name from Kalighat — "Kali + ghat" (steps to the river for Kali worship).',
+      'The station sees massive footfall during festivals like Kali Puja and Dussehra.'
+    ],
+    nearby: [
+      { icon: '🛕', name: 'Kalighat Kali Temple' },
+      { icon: '🌺', name: 'Flower Market' },
+      { icon: '🍛', name: 'Prasad & Local Food' },
+      { icon: '🏦', name: 'SBI ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 80, afternoon: 70, evening: 85 }
+  },
+  {
+    id: 17, name: 'Rabindra Sarobar', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after Rabindra Sarobar, a beautiful lake and park in south Kolkata.',
+      'The lake complex is a protected area and a haven for migratory birds in winter.',
+      'One of the most scenic stations on the Blue Line, situated in a green residential area.',
+      'Chhath Puja celebrations at the lake are a major cultural event each year.'
+    ],
+    nearby: [
+      { icon: '🦢', name: 'Rabindra Sarobar Lake' },
+      { icon: '🌳', name: 'Jogging Track' },
+      { icon: '☕', name: 'Lake Side Cafés' },
+      { icon: '🏦', name: 'ICICI ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: false, wheelchair: true },
+    crowd: { morning: 65, afternoon: 30, evening: 60 }
+  },
+  {
+    id: 18, name: 'Mahanayak Uttam Kumar', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: false,
+    facts: [
+      'Named after Uttam Kumar, the legendary Bengali film star known as "Mahanayak" (The Great Hero).',
+      'Formerly known as Tollygunge station, the name was changed in 2010 to honour the actor.',
+      'Very close to the Tollywood film industry hub — Tollygunge Film Studios.',
+      'Uttam Kumar appeared in over 200 Bengali films, beloved across generations in Bengal.'
+    ],
+    nearby: [
+      { icon: '🎬', name: 'Tollywood Film Studios' },
+      { icon: '🎭', name: 'Rabindra Bharati Museum' },
+      { icon: '🍽️', name: 'Tollygunge Club' },
+      { icon: '🏦', name: 'Axis Bank ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 75, afternoon: 50, evening: 70 }
+  },
+  {
+    id: 19, name: 'New Garia', line: 'Blue Line', lineColor: '#1a3a5c',
+    interchange: true,
+    facts: [
+      'The southern terminus of the Blue Line and an important interchange point.',
+      'Connects the Blue Line with the Orange Line (Line 6), expanding the southern network.',
+      'One of the fastest-growing residential areas in Kolkata, driving heavy commuter traffic.',
+    ],
+    nearby: [
+      { icon: '🏪', name: 'New Garia Market' },
+      { icon: '🏥', name: 'Medical College Area' },
+      { icon: '🚌', name: 'Bus Hub' },
+      { icon: '🏦', name: 'Multiple ATMs' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 85, afternoon: 55, evening: 80 }
+  },
+  {
+    id: 20, name: 'Howrah Maidan', line: 'Green Line', lineColor: '#1a6b3c',
+    interchange: false,
+    facts: [
+      'The western terminus of the Green Line, located in Howrah — the twin city of Kolkata.',
+      'First metro station west of the Hooghly River, made possible by the East-West Metro underwater tunnel.',
+      'The underwater tunnel beneath the Hooghly is the first of its kind in India — a major engineering feat.',
+    ],
+    nearby: [
+      { icon: '🌊', name: 'Hooghly River Ghat' },
+      { icon: '🏪', name: 'Howrah Market' },
+      { icon: '🏦', name: 'Bank of Baroda ATM' },
+      { icon: '🍛', name: 'Local Dhabas' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 80, afternoon: 50, evening: 75 }
+  },
+  {
+    id: 21, name: 'Howrah', line: 'Green Line', lineColor: '#1a6b3c',
+    interchange: false,
+    facts: [
+      'Directly connected to Howrah Railway Station — one of the busiest railway stations in India.',
+      'Howrah Station handles over one million passengers daily.',
+      'The station passes under the Hooghly River — passengers travel 33 metres below the riverbed!',
+      'This was the most challenging section of the East-West Metro to build.'
+    ],
+    nearby: [
+      { icon: '🚂', name: 'Howrah Railway Station' },
+      { icon: '🌉', name: 'Howrah Bridge View' },
+      { icon: '🏦', name: 'Multiple ATMs' },
+      { icon: '🍱', name: 'Railway Platform Eateries' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 95, afternoon: 80, evening: 95 }
+  },
+  {
+    id: 22, name: 'Salt Lake Sector V', line: 'Green Line', lineColor: '#1a6b3c',
+    interchange: false,
+    facts: [
+      'Eastern terminus of the Green Line, located in Kolkata\'s IT hub — Salt Lake Sector V.',
+      'This is the tech district of Kolkata, home to companies like TCS, Wipro, Infosys and more.',
+      'Before the metro, Sector V commuters endured massive traffic jams — the metro transformed daily life here.',
+      'The station is part of what locals call the "Silicon Valley of Kolkata."'
+    ],
+    nearby: [
+      { icon: '💻', name: 'IT Companies (TCS, Wipro)' },
+      { icon: '🍽️', name: 'Food Courts & Cafes' },
+      { icon: '🏦', name: 'ATMs (multiple)' },
+      { icon: '🛍️', name: 'City Centre Mall (2km)' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 90, afternoon: 40, evening: 90 }
+  },
+
+  // ── GREEN LINE (remaining stations) ──
+  {
+    id: 23, name: 'Mahakaran', line: 'Green Line', lineColor: '#1a6b3c',
+    interchange: false,
+    facts: [
+      'Mahakaran is the Bengali name for the Writers\' Building area — the old colonial secretariat.',
+      'Located right under BBD Bagh, one of Kolkata\'s most historic business districts.',
+      'Surrounded by heritage buildings from the British era.'
+    ],
+    nearby: [
+      { icon: '🏛️', name: 'BBD Bagh / Dalhousie Square' },
+      { icon: '🏢', name: 'Government Offices' },
+      { icon: '🏦', name: 'Reserve Bank of India' },
+      { icon: '☕', name: 'Old Tea Stalls' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 85, afternoon: 65, evening: 80 }
+  },
+  {
+    id: 24, name: 'Sealdah', line: 'Green Line', lineColor: '#1a6b3c',
+    interchange: false,
+    facts: [
+      'Connects directly to Sealdah Railway Station — one of India\'s busiest rail terminals.',
+      'Sealdah station handles over 1.5 million passengers daily on suburban trains.',
+      'The area around Sealdah is known for its famous fish market and Bengali street food.'
+    ],
+    nearby: [
+      { icon: '🚂', name: 'Sealdah Railway Station' },
+      { icon: '🐟', name: 'Sealdah Fish Market' },
+      { icon: '🍜', name: 'Street Food Stalls' },
+      { icon: '🏦', name: 'Multiple ATMs' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 95, afternoon: 70, evening: 90 }
+  },
+  {
+    id: 25, name: 'Phoolbagan', line: 'Green Line', lineColor: '#1a6b3c',
+    interchange: false,
+    facts: [
+      'Phoolbagan means "flower garden" in Bengali — named after the historic locality.',
+      'One of the newer stations on the East-West Metro corridor.',
+      'Serves the densely populated areas of Beleghata and Phoolbagan.'
+    ],
+    nearby: [
+      { icon: '🌸', name: 'Local Flower Markets' },
+      { icon: '🏪', name: 'Phoolbagan Market' },
+      { icon: '🍛', name: 'Local Restaurants' },
+      { icon: '🏦', name: 'UCO Bank ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: false, wheelchair: true },
+    crowd: { morning: 70, afternoon: 45, evening: 65 }
+  },
+  {
+    id: 26, name: 'Salt Lake Stadium', line: 'Green Line', lineColor: '#1a6b3c',
+    interchange: false,
+    facts: [
+      'Named after the Vivekananda Yuba Bharati Krirangan — commonly called Salt Lake Stadium.',
+      'The stadium is one of the largest football stadiums in the world by capacity.',
+      'Home ground of the East Bengal and Mohun Bagan football clubs — Kolkata\'s fierce derby rivals.'
+    ],
+    nearby: [
+      { icon: '⚽', name: 'Salt Lake Stadium' },
+      { icon: '🏊', name: 'Swimming Complex' },
+      { icon: '🛍️', name: 'City Centre 1 Mall' },
+      { icon: '🍽️', name: 'Food Courts' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 60, afternoon: 50, evening: 75 }
+  },
+
+  // ── RED LINE (Joka – Esplanade, Line 3) ──
+  {
+    id: 27, name: 'Joka', line: 'Red Line', lineColor: '#c0392b',
+    interchange: false,
+    facts: [
+      'Joka is the southern terminus of the Red Line (Line 3), also called the Joka–Esplanade Metro.',
+      'Home to the prestigious IIM Calcutta — one of India\'s top management institutes.',
+      'The area is rapidly developing with new residential complexes and institutions.'
+    ],
+    nearby: [
+      { icon: '🎓', name: 'IIM Calcutta' },
+      { icon: '🌳', name: 'Diamond Harbour Road' },
+      { icon: '🏪', name: 'Local Markets' },
+      { icon: '🏦', name: 'SBI ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 65, afternoon: 35, evening: 60 }
+  },
+  {
+    id: 28, name: 'Thakurpukur', line: 'Red Line', lineColor: '#c0392b',
+    interchange: false,
+    facts: [
+      'Thakurpukur is a large suburban locality in south-west Kolkata.',
+      'Known for the Thakurpukur Cancer Hospital — one of India\'s leading cancer care centres.',
+      'The locality has a mix of residential areas and local markets.'
+    ],
+    nearby: [
+      { icon: '🏥', name: 'Thakurpukur Cancer Hospital' },
+      { icon: '🏪', name: 'Local Market' },
+      { icon: '🍛', name: 'Local Dhabas' },
+      { icon: '🏦', name: 'Bank of Baroda ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: false, wheelchair: true },
+    crowd: { morning: 55, afternoon: 30, evening: 50 }
+  },
+  {
+    id: 29, name: 'Sakherbazar', line: 'Red Line', lineColor: '#c0392b',
+    interchange: false,
+    facts: [
+      'A quiet residential station in the southern part of Kolkata.',
+      'Serves the Behala and Sakherbazar localities.',
+      'Part of the first phase of the Joka–Esplanade corridor to become operational.'
+    ],
+    nearby: [
+      { icon: '🏪', name: 'Sakherbazar Local Market' },
+      { icon: '🌳', name: 'Neighbourhood Parks' },
+      { icon: '🍜', name: 'Street Food' },
+      { icon: '🏦', name: 'PNB ATM' }
+    ],
+    access: { lift: true, ramp: false, tactile: true, wheelchair: false },
+    crowd: { morning: 50, afternoon: 30, evening: 45 }
+  },
+  {
+    id: 30, name: 'Behala Chowrasta', line: 'Red Line', lineColor: '#c0392b',
+    interchange: false,
+    facts: [
+      'Behala Chowrasta is the main crossing of Behala — one of Kolkata\'s largest southern localities.',
+      'Behala has a rich cultural tradition and is famous for its Durga Puja celebrations.',
+      'The area is home to many schools, colleges and local markets.'
+    ],
+    nearby: [
+      { icon: '🛍️', name: 'Behala Shopping Area' },
+      { icon: '🎭', name: 'Local Cultural Clubs' },
+      { icon: '🍛', name: 'Mishti & Snack Shops' },
+      { icon: '🏦', name: 'Canara Bank ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 70, afternoon: 45, evening: 65 }
+  },
+  {
+    id: 31, name: 'Behala Bazar', line: 'Red Line', lineColor: '#c0392b',
+    interchange: false,
+    facts: [
+      'Behala Bazar is the main market hub of the Behala area.',
+      'One of the busiest commercial stations on the Red Line.',
+      'The market has been a trading centre for the southern Kolkata community for decades.'
+    ],
+    nearby: [
+      { icon: '🛒', name: 'Behala Bazar' },
+      { icon: '🏪', name: 'Wholesale Shops' },
+      { icon: '☕', name: 'Tea Stalls' },
+      { icon: '🏦', name: 'HDFC ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: false, wheelchair: true },
+    crowd: { morning: 75, afternoon: 55, evening: 70 }
+  },
+  {
+    id: 32, name: 'Taratala', line: 'Red Line', lineColor: '#c0392b',
+    interchange: false,
+    facts: [
+      'Taratala is an industrial and mixed-use locality near the Budge Budge Trunk Road.',
+      'Home to several factories and small industries in South Kolkata.',
+      'The station brings much needed connectivity to this previously underserved area.'
+    ],
+    nearby: [
+      { icon: '🏭', name: 'Industrial Area' },
+      { icon: '🚌', name: 'Bus Terminus' },
+      { icon: '🍛', name: 'Workers\' Canteens' },
+      { icon: '🏦', name: 'SBI ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: false },
+    crowd: { morning: 70, afternoon: 40, evening: 65 }
+  },
+  {
+    id: 33, name: 'Majerhat', line: 'Red Line', lineColor: '#c0392b',
+    interchange: false,
+    facts: [
+      'Majerhat is known for the tragic 2018 bridge collapse that prompted major infrastructure reviews across Kolkata.',
+      'The rebuilt Majerhat Bridge nearby is a reminder of the need for urban infrastructure maintenance.',
+      'The station connects Garden Reach and Khidderpore localities.'
+    ],
+    nearby: [
+      { icon: '🌉', name: 'Majerhat Bridge' },
+      { icon: '🏭', name: 'Garden Reach Shipyard area' },
+      { icon: '🍜', name: 'Local Eateries' },
+      { icon: '🏦', name: 'Bank of India ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 65, afternoon: 40, evening: 60 }
+  },
+
+  // ── ORANGE LINE (New Garia – Kavi Subhas, Line 6) ──
+  {
+    id: 34, name: 'Kavi Subhas', line: 'Orange Line', lineColor: '#d4691e',
+    interchange: true,
+    facts: [
+      'Kavi Subhas is named after Subhas Mukhopadhyay, the celebrated Bengali poet.',
+      'This station is an interchange between the Blue Line and the Orange Line.',
+      'It serves as a major transit hub for passengers travelling to the airport corridor.'
+    ],
+    nearby: [
+      { icon: '🏪', name: 'New Garia Market' },
+      { icon: '🚌', name: 'Bus Hub' },
+      { icon: '🏦', name: 'Multiple ATMs' },
+      { icon: '🍛', name: 'Local Restaurants' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 85, afternoon: 55, evening: 80 }
+  },
+  {
+    id: 35, name: 'Satyajit Ray', line: 'Orange Line', lineColor: '#d4691e',
+    interchange: false,
+    facts: [
+      'Named after Satyajit Ray — Bengal\'s greatest filmmaker and Oscar-winning director.',
+      'Ray is famous worldwide for the Apu Trilogy and films like Charulata and Nayak.',
+      'The station celebrates Kolkata\'s rich contribution to world cinema.'
+    ],
+    nearby: [
+      { icon: '🎬', name: 'Nearby Film Studios' },
+      { icon: '📽️', name: 'Cinema Halls' },
+      { icon: '🍽️', name: 'Restaurants' },
+      { icon: '🏦', name: 'Axis Bank ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 70, afternoon: 40, evening: 65 }
+  },
+  {
+    id: 36, name: 'Kavi Nazrul', line: 'Orange Line', lineColor: '#d4691e',
+    interchange: false,
+    facts: [
+      'Named after Kazi Nazrul Islam — the rebel poet and national poet of Bangladesh, loved deeply in Bengal.',
+      'Nazrul\'s songs and poetry were a powerful voice against colonial oppression.',
+      'The station is close to several educational institutions in the area.'
+    ],
+    nearby: [
+      { icon: '📚', name: 'Local Libraries' },
+      { icon: '🎵', name: 'Music Academies' },
+      { icon: '🍜', name: 'Street Food' },
+      { icon: '🏦', name: 'UCO Bank ATM' }
+    ],
+    access: { lift: true, ramp: false, tactile: true, wheelchair: true },
+    crowd: { morning: 65, afternoon: 35, evening: 60 }
+  },
+  {
+    id: 37, name: 'Hemanta Mukhopadhyay', line: 'Orange Line', lineColor: '#d4691e',
+    interchange: false,
+    facts: [
+      'Named after Hemanta Mukhopadhyay — the legendary Bengali playback singer and composer.',
+      'Hemanta Da\'s voice defined the golden era of Bengali music in the 1950s–70s.',
+      'This is currently the northern terminus of the Orange Line, pending further extension to the airport.'
+    ],
+    nearby: [
+      { icon: '🎵', name: 'Music Shops' },
+      { icon: '🏪', name: 'Local Market' },
+      { icon: '🍛', name: 'Dhabas' },
+      { icon: '🏦', name: 'SBI ATM' }
+    ],
+    access: { lift: true, ramp: true, tactile: true, wheelchair: true },
+    crowd: { morning: 60, afternoon: 35, evening: 55 }
+  },
+];
+
+// ── GRAPH (simplified Blue Line + partial Green Line) ──
+const graph = {};
+
+function addEdge(a, b, time) {
+  if (!graph[a]) graph[a] = [];
+  if (!graph[b]) graph[b] = [];
+  graph[a].push({ node: b, time });
+  graph[b].push({ node: a, time });
+}
+
+// Blue Line connections
+const blueLine = [
+  'Dakshineswar','Noapara','Dum Dum','Belgachhia','Shyambazar',
+  'Girish Park','Mahatma Gandhi Road','Central','Chandni Chowk',
+  'Esplanade','Park Street','Maidan','Rabindra Sadan','Netaji Bhavan',
+  'Jatin Das Park','Kalighat','Rabindra Sarobar','Mahanayak Uttam Kumar','New Garia'
+];
+for (let i = 0; i < blueLine.length - 1; i++) addEdge(blueLine[i], blueLine[i+1], 3);
+
+// Green Line connections
+const greenLine = [
+  'Howrah Maidan','Howrah','Mahakaran','Esplanade',
+  'Sealdah','Phoolbagan','Salt Lake Stadium','Salt Lake Sector V'
+];
+for (let i = 0; i < greenLine.length - 1; i++) {
+  const time = (greenLine[i] === 'Howrah' && greenLine[i+1] === 'Mahakaran') ? 5 : 3;
+  addEdge(greenLine[i], greenLine[i+1], time);
+}
+
+// Red Line connections (Joka – Majerhat, operational stretch)
+const redLine = [
+  'Joka','Thakurpukur','Sakherbazar','Behala Chowrasta',
+  'Behala Bazar','Taratala','Majerhat'
+];
+for (let i = 0; i < redLine.length - 1; i++) addEdge(redLine[i], redLine[i+1], 3);
+
+// Orange Line connections
+const orangeLine = [
+  'Kavi Subhas','Satyajit Ray','Kavi Nazrul','Hemanta Mukhopadhyay'
+];
+for (let i = 0; i < orangeLine.length - 1; i++) addEdge(orangeLine[i], orangeLine[i+1], 3);
+
+// Interchange connections
+addEdge('New Garia', 'Kavi Subhas', 2); // Blue ↔ Orange interchange
+
+function dijkstra(start, end) {
+  const dist = {}, prev = {}, visited = new Set();
+  Object.keys(graph).forEach(n => dist[n] = Infinity);
+  dist[start] = 0;
+  const queue = [start];
+  while (queue.length) {
+    queue.sort((a,b) => dist[a] - dist[b]);
+    const curr = queue.shift();
+    if (curr === end) break;
+    if (visited.has(curr)) continue;
+    visited.add(curr);
+    for (const {node, time} of (graph[curr] || [])) {
+      const nd = dist[curr] + time;
+      if (nd < dist[node]) {
+        dist[node] = nd;
+        prev[node] = curr;
+        queue.push(node);
+      }
+    }
+  }
+  const path = [];
+  let cur = end;
+  while (cur) { path.unshift(cur); cur = prev[cur]; }
+  if (path[0] !== start) return null;
+  return { path, time: dist[end] };
+}
+
+// Line lookup map — every station mapped to its line
+const STATION_LINE_MAP = {};
+STATIONS.forEach(s => { STATION_LINE_MAP[s.name] = s.line; });
+
+function getLine(station) {
+  return STATION_LINE_MAP[station] || 'Blue Line';
+}
+
+function getLineColor(lineName) {
+  if (lineName.includes('Green')) return '#1a6b3c';
+  if (lineName.includes('Red')) return '#c0392b';
+  if (lineName.includes('Orange')) return '#d4691e';
+  return '#1a3a5c';
+}
+
+function findRoute() {
+  const from = document.getElementById('from-station').value;
+  const to   = document.getElementById('to-station').value;
+  const resultDiv = document.getElementById('route-result');
+
+  if (!from || !to) {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<p style="color:#c0392b;font-size:0.9rem;padding:0.5rem 0">Please select both stations.</p>';
+    return;
+  }
+  if (from === to) {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<p style="color:#c0392b;font-size:0.9rem;padding:0.5rem 0">Start and destination are the same!</p>';
+    return;
+  }
+
+  const result = dijkstra(from, to);
+  if (!result) {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<p style="color:#c0392b;font-size:0.9rem;padding:0.5rem 0">No route found between these stations.</p>';
+    return;
+  }
+
+  const { path, time } = result;
+
+  // ── Split path into segments by line ──
+  const segments = [];
+  let curLine = getLine(path[0]);
+  let segStart = 0;
+  for (let i = 1; i < path.length; i++) {
+    const thisLine = getLine(path[i]);
+    if (thisLine !== curLine) {
+      segments.push({ line: curLine, stations: path.slice(segStart, i) });
+      segStart = i - 1; // interchange station is last of prev AND first of next
+      curLine = thisLine;
+    }
+  }
+  segments.push({ line: curLine, stations: path.slice(segStart) });
+
+  const totalStops  = path.length - 1;
+  const interchanges = segments.length - 1;
+
+  // ── Journey summary bar ──
+  let html = `
+    <div class="journey-summary">
+      <div class="journey-endpoints">
+        <div class="journey-from"><span class="journey-from-dot"></span>${from}</div>
+        <div class="journey-arrow">↓</div>
+        <div class="journey-to"><span class="journey-to-dot"></span>${to}</div>
+      </div>
+      <div class="journey-stats">
+        <div class="journey-stat">
+          <div class="journey-stat-val">~${time}</div>
+          <div class="journey-stat-label">Minutes</div>
+        </div>
+        <div class="journey-stat">
+          <div class="journey-stat-val">${totalStops}</div>
+          <div class="journey-stat-label">Stops</div>
+        </div>
+        <div class="journey-stat">
+          <div class="journey-stat-val">${interchanges}</div>
+          <div class="journey-stat-label">Change${interchanges !== 1 ? 's' : ''}</div>
+        </div>
+      </div>
+    </div>
+    <div class="route-timeline">`;
+
+  // ── Render each segment ──
+  segments.forEach((seg, segIdx) => {
+    const lineColor = getLineColor(seg.line);
+    const isLastSeg = segIdx === segments.length - 1;
+    const terminus  = seg.stations[seg.stations.length - 1];
+
+    // Line header
+    html += `
+      <div class="timeline-line-header">
+        <div class="tl-line-pill" style="background:${lineColor}">
+          <span class="tl-line-pill-dot"></span>${seg.line}
+        </div>
+        <span class="tl-direction">towards <strong>${terminus}</strong></span>
+      </div>`;
+
+    // Station rows
+    seg.stations.forEach((station, idx) => {
+      const isFirst    = segIdx === 0 && idx === 0;
+      const isLast     = isLastSeg && idx === seg.stations.length - 1;
+      const isXferStop = !isFirst && idx === 0; // first station of a new segment = interchange arrival
+      const isXferLeave = !isLastSeg && idx === seg.stations.length - 1; // last of segment before change
+
+      // Decide dot style
+      let dotClass = 'tl-dot';
+      let dotColor = lineColor;
+      if (isFirst) { dotClass += ' start'; dotColor = '#4fc3f7'; }
+      else if (isLast) { dotClass += ' end'; dotColor = '#ef5350'; }
+      else if (isXferLeave || isXferStop) { dotClass += ' interchange-dot'; }
+
+      // Name style
+      let nameClass = 'tl-station-name';
+      if (isFirst) nameClass += ' start-name';
+      else if (isLast) nameClass += ' end-name';
+      else if (isXferLeave) nameClass += ' interchange-name';
+
+      // Badge
+      let badge = '';
+      if (isFirst) badge = `<span class="tl-badge board">Board</span>`;
+      else if (isLast) badge = `<span class="tl-badge alight">Alight</span>`;
+      else if (isXferLeave) badge = `<span class="tl-badge xfer">Change here</span>`;
+
+      // Spine lines above/below dot
+      const showTop    = !(isFirst);
+      const showBottom = !(isLast);
+
+      html += `
+        <div class="tl-station">
+          <div class="tl-spine">
+            <div class="tl-spine-line top" style="background:${showTop ? lineColor : 'transparent'}"></div>
+            <div class="tl-dot-wrap">
+              <div class="${dotClass}" style="color:${dotColor};box-shadow:0 0 0 ${isFirst||isLast?'3':'2'}px ${isLast?'#ef5350':dotColor}; background:${isXferLeave||isXferStop?'white':isLast?'#ef5350':dotColor}; border-color:white;"></div>
+            </div>
+            <div class="tl-spine-line bottom" style="background:${showBottom ? lineColor : 'transparent'}"></div>
+          </div>
+          <div class="tl-info">
+            <span class="${nameClass}">${station}</span>
+            ${badge}
+          </div>
+        </div>`;
+
+      // Between stations: if more than 1 stop between this and next visible, show skip
+      const SHOW_ALL = seg.stations.length <= 6;
+      if (!SHOW_ALL && idx === 0 && seg.stations.length > 3) {
+        const skipped = seg.stations.length - 2;
+        html += `
+          <div class="tl-skip">
+            <div class="tl-skip-spine">
+              <div class="tl-skip-line" style="background:${lineColor}"></div>
+              <div class="tl-skip-dots">
+                <div class="tl-skip-dot"></div>
+                <div class="tl-skip-dot"></div>
+                <div class="tl-skip-dot"></div>
+              </div>
+            </div>
+            <span class="tl-skip-label">${skipped - 1} intermediate stop${skipped !== 2 ? 's' : ''}</span>
+          </div>`;
+        // Jump to last station
+        const lastSt = seg.stations[seg.stations.length - 1];
+        const lastIsXfer = !isLastSeg;
+        const lastDotClass = lastIsXfer ? 'tl-dot interchange-dot' : 'tl-dot end';
+        const lastDotColor = lastIsXfer ? lineColor : '#ef5350';
+        const lastNameClass = lastIsXfer ? 'tl-station-name interchange-name' : 'tl-station-name end-name';
+        const lastBadge = isLastSeg
+          ? `<span class="tl-badge alight">Alight</span>`
+          : `<span class="tl-badge xfer">Change here</span>`;
+
+        html += `
+          <div class="tl-station">
+            <div class="tl-spine">
+              <div class="tl-spine-line top" style="background:${lineColor}"></div>
+              <div class="tl-dot-wrap">
+                <div class="${lastDotClass}" style="color:${lastDotColor};box-shadow:0 0 0 ${isLastSeg?'3':'2'}px ${lastDotColor}; background:${lastIsXfer?'white':lastDotColor}; border-color:white;"></div>
+              </div>
+              <div class="tl-spine-line bottom" style="background:${isLastSeg?'transparent':lineColor}"></div>
+            </div>
+            <div class="tl-info">
+              <span class="${lastNameClass}">${lastSt}</span>
+              ${lastBadge}
+            </div>
+          </div>`;
+        return; // skip rest of loop for this segment (already rendered last)
+      }
+    });
+
+    // ── Interchange bridge between segments ──
+    if (!isLastSeg) {
+      const nextLine = segments[segIdx + 1].line;
+      const nextColor = getLineColor(nextLine);
+      html += `
+        <div class="tl-interchange-bridge">
+          <span class="tl-walk-icon">🚶</span>
+          <span class="tl-walk-text">Walk to <strong>${nextLine}</strong> platform</span>
+          <span class="tl-walk-time">~3 min transfer</span>
+        </div>`;
+    }
+  });
+
+  html += `</div>`; // close route-timeline
+
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML = html;
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function getCrowdColor(pct) {
+  if (pct < 40) return '#1a6b3c';
+  if (pct < 70) return '#d4691e';
+  return '#c0392b';
+}
+
+function getCrowdLabel(pct) {
+  if (pct < 40) return 'Light';
+  if (pct < 70) return 'Moderate';
+  return 'Busy';
+}
+
+function openModal(stationId) {
+  const s = STATIONS.find(st => st.id === stationId);
+  if (!s) return;
+
+  const hour = new Date().getHours();
+  let crowdKey = 'afternoon';
+  if (hour >= 7 && hour <= 10) crowdKey = 'morning';
+  else if (hour >= 17 && hour <= 21) crowdKey = 'evening';
+
+  const crowdNow = s.crowd[crowdKey];
+  const crowdColor = getCrowdColor(crowdNow);
+
+  const accessBadges = [
+    { key: 'lift', label: '🛗 Lift' },
+    { key: 'ramp', label: '♿ Ramp' },
+    { key: 'tactile', label: '👁️ Tactile Path' },
+    { key: 'wheelchair', label: '🦽 Wheelchair Access' }
+  ].map(a => `<span class="access-badge ${s.access[a.key] ? 'yes' : 'no'}">${a.label} ${s.access[a.key] ? '✓' : '✗'}</span>`).join('');
+
+  const factHTML = s.facts.map(f => `<div class="fact-box">${f}</div>`).join('');
+  const nearbyHTML = s.nearby.map(n => `
+    <div class="nearby-item">
+      <span class="nearby-icon">${n.icon}</span>
+      <span>${n.name}</span>
+    </div>`).join('');
+
+  const crowdBars = ['morning','afternoon','evening'].map(t => `
+    <div class="crowd-bar-wrap">
+      <div class="crowd-label"><span>${t.charAt(0).toUpperCase()+t.slice(1)}</span><span>${getCrowdLabel(s.crowd[t])}</span></div>
+      <div class="crowd-bar"><div class="crowd-fill" style="width:${s.crowd[t]}%;background:${getCrowdColor(s.crowd[t])}"></div></div>
+    </div>`).join('');
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <span class="modal-line-badge" style="background:${s.lineColor}">${s.line}</span>
+      ${s.interchange ? '<span class="modal-line-badge" style="background:var(--gold);color:#1a3a5c;margin-left:0.5rem">⇄ Interchange</span>' : ''}
+      <h2 class="modal-title">${s.name}</h2>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <p class="modal-section-title">Historical Facts</p>
+        ${factHTML}
+      </div>
+      <div class="modal-section">
+        <p class="modal-section-title">Crowd Levels</p>
+        ${crowdBars}
+        <p style="font-size:0.75rem;color:#aaa;margin-top:0.5rem">Based on typical patterns · Now: ${getCrowdLabel(crowdNow)}</p>
+      </div>
+      <div class="modal-section">
+        <p class="modal-section-title">Nearby Places</p>
+        <div class="nearby-grid">${nearbyHTML}</div>
+      </div>
+      <div class="modal-section">
+        <p class="modal-section-title">Accessibility</p>
+        <div class="access-row">${accessBadges}</div>
+      </div>
+    </div>`;
+
+  document.getElementById('modal-overlay').classList.add('open');
+  setTimeout(() => {
+    document.querySelectorAll('.crowd-fill').forEach(el => {
+      el.style.width = el.style.width;
+    });
+  }, 50);
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+function filterStations(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStations(filter);
+}
+
+function renderStations(filter = 'all') {
+  const grid = document.getElementById('stations-grid');
+  const filtered = filter === 'all' ? STATIONS
+    : filter === 'interchange' ? STATIONS.filter(s => s.interchange)
+    : STATIONS.filter(s => s.line === filter);
+
+  grid.innerHTML = filtered.map(s => `
+    <div class="station-card" onclick="openModal(${s.id})">
+      <div class="station-line-label">
+        <span class="station-line-dot" style="background:${s.lineColor}"></span>
+        ${s.line}
+      </div>
+      <div class="station-name">${s.name}</div>
+      <div class="station-tags">
+        ${s.interchange ? '<span class="tag interchange">⇄ Interchange</span>' : ''}
+        ${s.access.lift ? '<span class="tag">🛗 Lift</span>' : ''}
+        ${s.access.wheelchair ? '<span class="tag">♿</span>' : ''}
+      </div>
+    </div>`).join('');
+}
+
+function renderLines() {
+  document.getElementById('lines-grid').innerHTML = LINES.map(l => `
+    <div class="line-card ${l.cls}">
+      <span class="line-badge">${l.num}</span>
+      <div class="line-name">${l.name}</div>
+      <div class="line-route">${l.from} ↔ ${l.to}</div>
+      <div class="line-stats">
+        <div class="line-stat"><strong>${l.stations}</strong> Stations</div>
+        <div class="line-stat"><strong>${l.km} km</strong> Length</div>
+      </div>
+    </div>`).join('');
+}
+
+function populateDropdowns() {
+  const allStations = STATIONS.map(s => s.name).sort();
+  ['from-station','to-station'].forEach(id => {
+    const sel = document.getElementById(id);
+    allStations.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name; opt.textContent = name;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+// Init
+renderLines();
+renderStations();
+populateDropdowns();
+populateTrackerDropdowns();
+
+// ── GPS TRACKER ──────────────────────────────────────────
+
+// Real GPS coordinates for Kolkata Metro stations
+const STATION_COORDS = {
+  'Dakshineswar':             { lat: 22.6650, lng: 88.3574 },
+  'Noapara':                  { lat: 22.6455, lng: 88.3742 },
+  'Dum Dum':                  { lat: 22.6218, lng: 88.3957 },
+  'Belgachhia':               { lat: 22.6091, lng: 88.3799 },
+  'Shyambazar':               { lat: 22.5996, lng: 88.3735 },
+  'Girish Park':              { lat: 22.5935, lng: 88.3677 },
+  'Mahatma Gandhi Road':      { lat: 22.5862, lng: 88.3630 },
+  'Central':                  { lat: 22.5784, lng: 88.3538 },
+  'Chandni Chowk':            { lat: 22.5724, lng: 88.3496 },
+  'Esplanade':                { lat: 22.5667, lng: 88.3524 },
+  'Park Street':              { lat: 22.5555, lng: 88.3515 },
+  'Maidan':                   { lat: 22.5473, lng: 88.3431 },
+  'Rabindra Sadan':           { lat: 22.5427, lng: 88.3468 },
+  'Netaji Bhavan':            { lat: 22.5316, lng: 88.3444 },
+  'Jatin Das Park':           { lat: 22.5238, lng: 88.3397 },
+  'Kalighat':                 { lat: 22.5162, lng: 88.3437 },
+  'Rabindra Sarobar':         { lat: 22.5074, lng: 88.3471 },
+  'Mahanayak Uttam Kumar':    { lat: 22.4973, lng: 88.3469 },
+  'New Garia':                { lat: 22.4571, lng: 88.3951 },
+  'Howrah Maidan':            { lat: 22.5840, lng: 88.3270 },
+  'Howrah':                   { lat: 22.5844, lng: 88.3412 },
+  'Mahakaran':                { lat: 22.5710, lng: 88.3470 },
+  'Sealdah':                  { lat: 22.5658, lng: 88.3697 },
+  'Phoolbagan':               { lat: 22.5638, lng: 88.3850 },
+  'Salt Lake Stadium':        { lat: 22.5642, lng: 88.3998 },
+  'Salt Lake Sector V':       { lat: 22.5762, lng: 88.4324 },
+  'Joka':                     { lat: 22.4478, lng: 88.3108 },
+  'Thakurpukur':              { lat: 22.4609, lng: 88.3165 },
+  'Sakherbazar':              { lat: 22.4754, lng: 88.3228 },
+  'Behala Chowrasta':         { lat: 22.4892, lng: 88.3290 },
+  'Behala Bazar':             { lat: 22.4975, lng: 88.3248 },
+  'Taratala':                 { lat: 22.5090, lng: 88.3215 },
+  'Majerhat':                 { lat: 22.5178, lng: 88.3198 },
+  'Kavi Subhas':              { lat: 22.4571, lng: 88.3951 },
+  'Satyajit Ray':             { lat: 22.4650, lng: 88.4020 },
+  'Kavi Nazrul':              { lat: 22.4730, lng: 88.4090 },
+  'Hemanta Mukhopadhyay':     { lat: 22.4810, lng: 88.4160 },
+};
+
+let watchId       = null;
+let journeyPath   = [];
+let destStation   = '';
+let liveInterval  = null;
+
+function haversine(lat1, lng1, lat2, lng2) {
+  const R = 6371000; // metres
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 +
+            Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function getNearestStation(lat, lng) {
+  let nearest = null, minDist = Infinity;
+  for (const [name, coords] of Object.entries(STATION_COORDS)) {
+    const d = haversine(lat, lng, coords.lat, coords.lng);
+    if (d < minDist) { minDist = d; nearest = name; }
+  }
+  return { name: nearest, distance: Math.round(minDist) };
+}
+
+function showStep(id) {
+  ['step-permission','step-detecting','step-destination','step-journey']
+    .forEach(s => document.getElementById(s).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function isLocalFile() {
+  return location.protocol === 'file:';
+}
+
+function startTracking() {
+  // Detect file:// — GPS is blocked by browsers in this case
+  if (isLocalFile()) {
+    showLocalFileWarning();
+    return;
+  }
+  if (!navigator.geolocation) {
+    onGPSError({ code: 0, message: 'Geolocation not supported' });
+    return;
+  }
+  showStep('step-detecting');
+  document.getElementById('gps-status').textContent = 'Requesting GPS signal…';
+
+  navigator.geolocation.getCurrentPosition(
+    pos => onGotPosition(pos),
+    err => onGPSError(err),
+    { enableHighAccuracy: true, timeout: 12000 }
+  );
+}
+
+function showLocalFileWarning() {
+  // Replace the permission step content with a clear explanation + options
+  document.getElementById('step-permission').innerHTML = `
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:2.5rem;margin-bottom:0.8rem">🔒</div>
+      <h3 class="tracker-step-title">GPS Blocked Locally</h3>
+      <p class="tracker-step-sub" style="margin-bottom:0">
+        Browsers block GPS when a file is opened directly from your computer (<code style="background:rgba(255,255,255,0.1);padding:0.1rem 0.4rem;border-radius:3px;font-size:0.8rem">file://</code>).<br><br>
+        <strong style="color:white">GPS will work perfectly once you host it</strong> on GitHub Pages, Netlify, or any https:// URL.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.8rem">
+      <button class="tracker-btn" onclick="startSimulation()" style="background:var(--gold);color:#0d1f33">
+        🎬 Try Simulation Mode
+      </button>
+      <button class="tracker-btn" onclick="showManualMode()" style="background:rgba(255,255,255,0.1);color:white">
+        ✋ Enter Station Manually
+      </button>
+    </div>
+    <p style="text-align:center;font-size:0.72rem;color:rgba(255,255,255,0.25);margin-top:1rem">
+      Simulation moves through stations automatically so you can preview the feature
+    </p>`;
+}
+
+function showManualMode() {
+  document.getElementById('tracker-fallback').classList.remove('hidden');
+  document.getElementById('tracker-fallback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function startSimulation() {
+  // Pick a fun demo route: Dakshineswar → Esplanade → Salt Lake Sector V
+  const simRoute = dijkstra('Dakshineswar', 'Salt Lake Sector V');
+  if (!simRoute) return;
+
+  journeyPath = simRoute.path;
+  destStation = 'Salt Lake Sector V';
+
+  // Show journey step immediately with first station
+  showStep('step-journey');
+  document.getElementById('live-dest-name').textContent = destStation;
+  document.getElementById('live-status-text').textContent = '🎬 Simulation mode — auto-advancing every 2 seconds';
+  document.getElementById('live-distance-badge').textContent = 'SIM';
+
+  let simIdx = 0;
+  renderLiveTimeline(journeyPath[0]);
+  updateLiveCard(journeyPath[0]);
+
+  // Override the stop button to also clear simulation
+  document.querySelector('.live-stop-btn').onclick = () => {
+    clearInterval(liveInterval);
+    liveInterval = null;
+    journeyPath = [];
+    destStation = '';
+    // Restore original permission step
+    location.reload();
+  };
+
+  liveInterval = setInterval(() => {
+    simIdx++;
+    if (simIdx >= journeyPath.length) {
+      clearInterval(liveInterval);
+      liveInterval = null;
+      document.getElementById('live-status-text').textContent = '🎉 Simulation complete! You have arrived.';
+      return;
+    }
+    const currentStation = journeyPath[simIdx];
+    renderLiveTimeline(currentStation);
+    updateLiveCard(currentStation);
+  }, 2000);
+}
+
+function onGotPosition(pos) {
+  const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+  const { name } = getNearestStation(lat, lng);
+  const stData = STATIONS.find(s => s.name === name);
+
+  document.getElementById('nearest-name').textContent = name;
+  document.getElementById('nearest-meta').textContent =
+    stData ? stData.line : 'Kolkata Metro';
+  document.getElementById('accuracy-badge').textContent =
+    accuracy < 50 ? 'GPS ✓' : accuracy < 150 ? 'GPS ~' : 'Approx';
+
+  showStep('step-destination');
+  const fromSel = document.getElementById('from-station');
+  for (let i = 0; i < fromSel.options.length; i++) {
+    if (fromSel.options[i].value === name) { fromSel.selectedIndex = i; break; }
+  }
+}
+
+function onGPSError(err) {
+  showStep('step-permission');
+  const msgs = {
+    1: 'Location permission denied. Please allow it in your browser settings.',
+    2: 'GPS signal unavailable. Try moving near a window.',
+    3: 'GPS request timed out. Please try again.',
+  };
+  const msg = msgs[err.code] || 'Could not get location.';
+  document.getElementById('step-permission').insertAdjacentHTML('afterbegin',
+    `<div style="background:rgba(239,83,80,0.15);border:1px solid rgba(239,83,80,0.3);color:#ef9a9a;
+      font-size:0.8rem;padding:0.7rem 1rem;margin-bottom:1rem;text-align:center">${msg}</div>`
+  );
+  document.getElementById('tracker-fallback').classList.remove('hidden');
+}
+
+function startLiveJourney() {
+  const nearestName = document.getElementById('nearest-name').textContent;
+  destStation = document.getElementById('tracker-dest').value;
+  if (!destStation) { alert('Please select a destination station.'); return; }
+  if (destStation === nearestName) { alert('You are already at your destination!'); return; }
+
+  const route = dijkstra(nearestName, destStation);
+  if (!route) { alert('No route found between these stations.'); return; }
+
+  journeyPath = route.path;
+  showStep('step-journey');
+  document.getElementById('live-dest-name').textContent = destStation;
+  renderLiveTimeline(nearestName);
+  updateLiveCard(nearestName);
+
+  // Start watching position
+  if (navigator.geolocation) {
+    watchId = navigator.geolocation.watchPosition(
+      pos => onLivePosition(pos),
+      err => {},
+      { enableHighAccuracy: true, maximumAge: 5000 }
+    );
+  }
+}
+
+function onLivePosition(pos) {
+  const { latitude: lat, longitude: lng } = pos.coords;
+  const { name } = getNearestStation(lat, lng);
+  if (journeyPath.includes(name)) {
+    renderLiveTimeline(name);
+    updateLiveCard(name);
+  }
+}
+
+function updateLiveCard(currentStation) {
+  document.getElementById('live-current-station').textContent = currentStation;
+  const stData = STATIONS.find(s => s.name === currentStation);
+  document.getElementById('live-current-line').textContent = stData ? stData.line : '';
+
+  const idx = journeyPath.indexOf(currentStation);
+  const stationsLeft = journeyPath.length - 1 - idx;
+  const etaMins = stationsLeft * 3;
+
+  document.getElementById('live-eta').innerHTML =
+    stationsLeft > 0
+      ? `~${etaMins} min<span>ETA</span>`
+      : `<span style="font-size:0.85rem;color:#66bb6a">Arrived! 🎉</span>`;
+
+  // Distance from GPS if available
+  const coords = STATION_COORDS[currentStation];
+  if (coords) {
+    document.getElementById('live-distance-badge').textContent = `Stop ${idx + 1}/${journeyPath.length}`;
+  }
+
+  // Next stop
+  const nextStation = journeyPath[idx + 1] || null;
+  if (nextStation) {
+    document.getElementById('live-next-name').textContent = nextStation;
+    document.getElementById('live-next-row').style.display = 'flex';
+  } else {
+    document.getElementById('live-next-row').style.display = 'none';
+  }
+
+  document.getElementById('live-status-text').textContent =
+    stationsLeft > 0
+      ? `${stationsLeft} stop${stationsLeft !== 1 ? 's' : ''} remaining to ${destStation}`
+      : `You have arrived at ${destStation}!`;
+}
+
+function renderLiveTimeline(currentStation) {
+  const curIdx = journeyPath.indexOf(currentStation);
+  let html = '';
+
+  journeyPath.forEach((station, i) => {
+    const isCurrent = i === curIdx;
+    const isDone    = i < curIdx;
+    const isDest    = i === journeyPath.length - 1;
+    const lineColor = getLineColor(getLine(station));
+
+    let dotCls  = isCurrent ? 'current' : isDone ? 'done' : isDest ? 'dest' : 'upcoming';
+    let nameCls = isCurrent ? 'current' : isDone ? 'done' : isDest ? 'dest' : 'upcoming';
+    const segColor = isDone ? '#37474f' : lineColor;
+
+    html += `<div class="lt-row">
+      <div class="lt-spine">
+        <div class="lt-line-seg" style="background:${i === 0 ? 'transparent' : segColor}"></div>
+        <div class="lt-dot-outer">
+          <div class="lt-dot ${dotCls}" style="${dotCls==='upcoming'||dotCls==='done'?'':'border-color:'+lineColor}"></div>
+        </div>
+        <div class="lt-line-seg" style="background:${i === journeyPath.length - 1 ? 'transparent' : segColor}"></div>
+      </div>
+      <div class="lt-name ${nameCls}">
+        ${station}
+        ${isCurrent ? '<span class="lt-you-badge">You</span>' : ''}
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('live-timeline').innerHTML = html;
+}
+
+function stopTracking() {
+  if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+  if (liveInterval) { clearInterval(liveInterval); liveInterval = null; }
+  journeyPath = [];
+  destStation = '';
+  showStep('step-permission');
+}
+
+function startManualJourney() {
+  const from = document.getElementById('manual-from').value;
+  const to   = document.getElementById('manual-to').value;
+  if (!from || !to) { alert('Please select both stations.'); return; }
+  const route = dijkstra(from, to);
+  if (!route) { alert('No route found.'); return; }
+  journeyPath = route.path;
+  destStation = to;
+  document.getElementById('nearest-name').textContent = from;
+  const stData = STATIONS.find(s => s.name === from);
+  document.getElementById('nearest-meta').textContent = stData ? stData.line : '';
+  showStep('step-journey');
+  document.getElementById('live-dest-name').textContent = to;
+  renderLiveTimeline(from);
+  updateLiveCard(from);
+  // Simulate movement for manual mode — user taps current station via timeline
+  document.getElementById('live-status-text').textContent = 'Manual mode · Tap stations to update position';
+  // Make timeline stations clickable in manual mode
+  document.getElementById('live-timeline').addEventListener('click', e => {
+    const row = e.target.closest('.lt-row');
+    if (!row) return;
+    const nameEl = row.querySelector('.lt-name');
+    if (!nameEl) return;
+    const stationName = nameEl.textContent.replace('You','').trim();
+    if (journeyPath.includes(stationName)) {
+      renderLiveTimeline(stationName);
+      updateLiveCard(stationName);
+    }
+  });
+}
+
+function populateTrackerDropdowns() {
+  const allStations = STATIONS.map(s => s.name).sort();
+  ['tracker-dest', 'manual-from', 'manual-to'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    allStations.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name; opt.textContent = name;
+      sel.appendChild(opt);
+    });
+  });
+}
+</script>
+</body>
+</html>
